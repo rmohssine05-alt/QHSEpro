@@ -1,0 +1,8 @@
+{
+  "name": "QHSEpro",
+  "description": "Professional QHSE management platform for audits, KPI tracking, and automated action plans.",
+  "requestFramePermissions": [
+    "camera",
+    "geolocation"
+  ]
+}

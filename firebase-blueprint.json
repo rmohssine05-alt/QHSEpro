@@ -1,0 +1,120 @@
+{
+  "entities": {
+    "User": {
+      "title": "User Profile",
+      "description": "User account information and preferences.",
+      "type": "object",
+      "properties": {
+        "uid": { "type": "string" },
+        "email": { "type": "string", "format": "email" },
+        "displayName": { "type": "string" },
+        "photoURL": { "type": "string" },
+        "role": { "type": "string", "enum": ["admin", "auditor", "manager"] },
+        "language": { "type": "string", "enum": ["ar", "fr", "en", "es", "de", "it"] },
+        "sites": { "type": "array", "items": { "type": "string" } }
+      },
+      "required": ["uid", "email"]
+    },
+    "Site": {
+      "title": "Site",
+      "description": "A physical location where audits are conducted.",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string" },
+        "name": { "type": "string" },
+        "location": { "type": "string" },
+        "description": { "type": "string" }
+      },
+      "required": ["name"]
+    },
+    "AuditTemplate": {
+      "title": "Audit Template",
+      "description": "A reusable set of questions for an audit.",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string" },
+        "title": { "type": "string" },
+        "description": { "type": "string" },
+        "sections": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "properties": {
+              "title": { "type": "string" },
+              "questions": {
+                "type": "array",
+                "items": {
+                  "type": "object",
+                  "properties": {
+                    "id": { "type": "string" },
+                    "text": { "type": "string" },
+                    "type": { "type": "string", "enum": ["text", "checkbox", "dropdown", "photo"] },
+                    "options": { "type": "array", "items": { "type": "string" } }
+                  }
+                }
+              }
+            }
+          }
+        }
+      },
+      "required": ["title"]
+    },
+    "Audit": {
+      "title": "Audit Result",
+      "description": "A completed audit instance.",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string" },
+        "templateId": { "type": "string" },
+        "siteId": { "type": "string" },
+        "auditorId": { "type": "string" },
+        "auditorName": { "type": "string" },
+        "date": { "type": "string", "format": "date-time" },
+        "location": {
+          "type": "object",
+          "properties": {
+            "latitude": { "type": "number" },
+            "longitude": { "type": "number" }
+          }
+        },
+        "responses": { "type": "object" },
+        "observations": { "type": "string" },
+        "recommendations": { "type": "string" },
+        "score": { "type": "number" },
+        "status": { "type": "string", "enum": ["draft", "completed"] }
+      },
+      "required": ["templateId", "siteId", "auditorId", "date"]
+    },
+    "ActionPlan": {
+      "title": "Action Plan",
+      "description": "A set of tasks to address non-conformities.",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string" },
+        "auditId": { "type": "string" },
+        "title": { "type": "string" },
+        "tasks": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "properties": {
+              "id": { "type": "string" },
+              "description": { "type": "string" },
+              "responsible": { "type": "string" },
+              "deadline": { "type": "string", "format": "date" },
+              "status": { "type": "string", "enum": ["pending", "in-progress", "completed"] }
+            }
+          }
+        }
+      },
+      "required": ["title"]
+    }
+  },
+  "firestore": {
+    "/users/{uid}": { "schema": "User", "description": "User profiles" },
+    "/sites": { "schema": "Site", "description": "Managed sites" },
+    "/templates": { "schema": "AuditTemplate", "description": "Audit templates" },
+    "/audits": { "schema": "Audit", "description": "Completed audits" },
+    "/actionPlans": { "schema": "ActionPlan", "description": "Action plans" }
+  }
+}

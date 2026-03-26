@@ -1,0 +1,142 @@
+import i18n from 'i18next';
+import { initReactI18next } from 'react-i18next';
+
+const resources = {
+  en: {
+    translation: {
+      dashboard: 'Dashboard',
+      audits: 'Audits',
+      reports: 'Reports',
+      actionPlans: 'Action Plans',
+      settings: 'Settings',
+      documents: 'Documents',
+      newAudit: 'New Audit',
+      sites: 'Sites',
+      logout: 'Logout',
+      login: 'Login with Google',
+      welcome: 'Welcome to QHSEpro',
+      complianceRate: 'Compliance Rate',
+      nonConformities: 'Non-Conformities',
+      recentAudits: 'Recent Audits',
+      save: 'Save',
+      complete: 'Complete',
+      cancel: 'Cancel',
+      observations: 'Observations',
+      recommendations: 'Recommendations',
+      photo: 'Photo',
+      location: 'Location',
+      auditor: 'Auditor',
+      date: 'Date',
+      site: 'Site',
+      template: 'Template',
+      score: 'Score',
+      status: 'Status',
+      tasks: 'Tasks',
+      responsible: 'Responsible',
+      deadline: 'Deadline',
+      aiAssistant: 'AI Assistant',
+      suggestActions: 'Suggest Actions',
+      scanning: 'Scanning...',
+      scanDocument: 'Scan Document',
+      exportPdf: 'Export PDF',
+      exportExcel: 'Export Excel',
+      share: 'Share',
+    }
+  },
+  fr: {
+    translation: {
+      dashboard: 'Tableau de bord',
+      audits: 'Audits',
+      reports: 'Rapports',
+      actionPlans: 'Plans d\'action',
+      settings: 'Paramètres',
+      documents: 'Documents',
+      newAudit: 'Nouvel Audit',
+      sites: 'Sites',
+      logout: 'Déconnexion',
+      login: 'Connexion avec Google',
+      welcome: 'Bienvenue sur QHSEpro',
+      complianceRate: 'Taux de conformité',
+      nonConformities: 'Non-conformités',
+      recentAudits: 'Audits récents',
+      save: 'Enregistrer',
+      complete: 'Terminer',
+      cancel: 'Annuler',
+      observations: 'Observations',
+      recommendations: 'Recommandations',
+      photo: 'Photo',
+      location: 'Lieu',
+      auditor: 'Auditeur',
+      date: 'Date',
+      site: 'Site',
+      template: 'Modèle',
+      score: 'Score',
+      status: 'Statut',
+      tasks: 'Tâches',
+      responsible: 'Responsable',
+      deadline: 'Échéance',
+      aiAssistant: 'Assistant IA',
+      suggestActions: 'Suggérer des actions',
+      scanning: 'Numérisation...',
+      scanDocument: 'Numériser un document',
+      exportPdf: 'Exporter en PDF',
+      exportExcel: 'Exporter en Excel',
+      share: 'Partager',
+    }
+  },
+  ar: {
+    translation: {
+      dashboard: 'لوحة القيادة',
+      audits: 'عمليات التدقيق',
+      reports: 'التقارير',
+      actionPlans: 'خطط العمل',
+      settings: 'الإعدادات',
+      documents: 'المستندات',
+      newAudit: 'تدقيق جديد',
+      sites: 'المواقع',
+      logout: 'تسجيل الخروج',
+      login: 'تسجيل الدخول بجوجل',
+      welcome: 'مرحباً بكم في QHSEpro',
+      complianceRate: 'معدل الامتثال',
+      nonConformities: 'عدم المطابقة',
+      recentAudits: 'عمليات التدقيق الأخيرة',
+      save: 'حفظ',
+      complete: 'إتمام',
+      cancel: 'إلغاء',
+      observations: 'الملاحظات',
+      recommendations: 'التوصيات',
+      photo: 'صورة',
+      location: 'الموقع',
+      auditor: 'المدقق',
+      date: 'التاريخ',
+      site: 'الموقع',
+      template: 'النموذج',
+      score: 'النتيجة',
+      status: 'الحالة',
+      tasks: 'المهام',
+      responsible: 'المسؤول',
+      deadline: 'الموعد النهائي',
+      aiAssistant: 'مساعد الذكاء الاصطناعي',
+      suggestActions: 'اقتراح إجراءات',
+      scanning: 'جاري المسح...',
+      scanDocument: 'مسح مستند',
+      exportPdf: 'تصدير PDF',
+      exportExcel: 'تصدير Excel',
+      share: 'مشاركة',
+    }
+  }
+  // Add other languages as needed
+};
+
+i18n
+  .use(initReactI18next)
+  .init({
+    resources,
+    lng: 'fr', // default language
+    fallbackLng: 'en',
+    interpolation: {
+      escapeValue: false
+    }
+  });
+
+export default i18n;
